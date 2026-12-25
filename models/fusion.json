@@ -1,0 +1,51 @@
+{
+  "version": "audio_v3.0",
+  "threshold": 0.3971659541130066,
+  "validation": {
+    "threshold": 0.3971659541130066,
+    "tn": 353,
+    "fp": 349,
+    "fn": 39,
+    "tp": 61,
+    "precision": 0.14878048780487804,
+    "recall": 0.61,
+    "f1": 0.23921568627450981,
+    "fpr": 0.49715099715099714,
+    "fnr": 0.39
+  },
+  "bins": {
+    "1_2": {
+      "n": 204,
+      "correct": 18
+    },
+    "1_4": {
+      "n": 38,
+      "correct": 25
+    },
+    "1_3": {
+      "n": 158,
+      "correct": 14
+    },
+    "1_1": {
+      "n": 10,
+      "correct": 4
+    },
+    "0_0": {
+      "n": 145,
+      "correct": 125
+    },
+    "0_1": {
+      "n": 247,
+      "correct": 228
+    }
+  },
+  "config": {
+    "version": "audio_v3.0",
+    "plain_weight": 0.75,
+    "min_validation_recall": 0.6,
+    "noise_floor": 0.35,
+    "min_seconds": 2,
+    "min_rms": 1e-05,
+    "clip_rate": 0.01
+  }
+}
