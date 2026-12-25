@@ -1,0 +1,7 @@
+group,excluded_train,normal,abnormal,used_for_fit
+00/source,1000,100,100,0
+00/target,3,100,100,0
+01/source,1000,100,100,0
+01/target,3,100,100,0
+02/source,1000,100,100,0
+02/target,3,100,100,0
