@@ -1,0 +1,22 @@
+{
+  "data": "D:/OpenAlGPT/工单合集/工单02-模型基线/industrial-qc-mvp/datasets",
+  "train": [
+    "id_00",
+    "id_02"
+  ],
+  "valid": "id_04",
+  "test": "id_06",
+  "seed": 42,
+  "snr": [
+    20,
+    10,
+    0,
+    -5
+  ],
+  "rate": 16000,
+  "seconds": 10,
+  "fft": 512,
+  "hop": 320,
+  "mel": 64,
+  "frames": 496
+}

@@ -1,0 +1,8 @@
+__pycache__/
+*.wav
+*.zip
+*.log
+cache/
+.pytest_cache/
+*.tmp
+
