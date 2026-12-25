@@ -1,0 +1,146 @@
+[
+  {
+    "sample": "D04_03379",
+    "group": "id_06",
+    "scenario": "test",
+    "label": "0",
+    "score": "0.5114686489105225",
+    "pred": "0",
+    "error": ""
+  },
+  {
+    "sample": "D04_03380",
+    "group": "id_06",
+    "scenario": "test",
+    "label": "0",
+    "score": "0.22040951251983643",
+    "pred": "0",
+    "error": ""
+  },
+  {
+    "sample": "D04_03381",
+    "group": "id_06",
+    "scenario": "test",
+    "label": "0",
+    "score": "0.6603490114212036",
+    "pred": "0",
+    "error": ""
+  },
+  {
+    "sample": "D04_03384",
+    "group": "id_06",
+    "scenario": "test",
+    "label": "0",
+    "score": "0.513917863368988",
+    "pred": "0",
+    "error": ""
+  },
+  {
+    "sample": "D04_03169",
+    "group": "id_06",
+    "scenario": "test",
+    "label": "0",
+    "score": "0.9807454347610474",
+    "pred": "1",
+    "error": "FP"
+  },
+  {
+    "sample": "D04_03170",
+    "group": "id_06",
+    "scenario": "test",
+    "label": "0",
+    "score": "0.9713835716247559",
+    "pred": "1",
+    "error": "FP"
+  },
+  {
+    "sample": "D04_03171",
+    "group": "id_06",
+    "scenario": "test",
+    "label": "0",
+    "score": "0.9963560104370117",
+    "pred": "1",
+    "error": "FP"
+  },
+  {
+    "sample": "D04_03172",
+    "group": "id_06",
+    "scenario": "test",
+    "label": "0",
+    "score": "0.9930728077888489",
+    "pred": "1",
+    "error": "FP"
+  },
+  {
+    "sample": "D04_03068",
+    "group": "id_06",
+    "scenario": "test",
+    "label": "1",
+    "score": "0.5911508798599243",
+    "pred": "0",
+    "error": "FN"
+  },
+  {
+    "sample": "D04_03069",
+    "group": "id_06",
+    "scenario": "test",
+    "label": "1",
+    "score": "0.10855373740196228",
+    "pred": "0",
+    "error": "FN"
+  },
+  {
+    "sample": "D04_03070",
+    "group": "id_06",
+    "scenario": "test",
+    "label": "1",
+    "score": "0.42570167779922485",
+    "pred": "0",
+    "error": "FN"
+  },
+  {
+    "sample": "D04_03132",
+    "group": "id_06",
+    "scenario": "test",
+    "label": "1",
+    "score": "0.7178163528442383",
+    "pred": "0",
+    "error": "FN"
+  },
+  {
+    "sample": "D04_03067",
+    "group": "id_06",
+    "scenario": "test",
+    "label": "1",
+    "score": "0.9821295142173767",
+    "pred": "1",
+    "error": ""
+  },
+  {
+    "sample": "D04_03071",
+    "group": "id_06",
+    "scenario": "test",
+    "label": "1",
+    "score": "0.9595447778701782",
+    "pred": "1",
+    "error": ""
+  },
+  {
+    "sample": "D04_03072",
+    "group": "id_06",
+    "scenario": "test",
+    "label": "1",
+    "score": "0.9311841726303101",
+    "pred": "1",
+    "error": ""
+  },
+  {
+    "sample": "D04_03073",
+    "group": "id_06",
+    "scenario": "test",
+    "label": "1",
+    "score": "0.9140403270721436",
+    "pred": "1",
+    "error": ""
+  }
+]
