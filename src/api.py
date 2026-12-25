@@ -8,15 +8,37 @@ from typing import Optional
 import logging, threading
 
 from .reviews import router as review_router
-FORMULA=Path("docs/API.md").read_text("utf8")
-app = FastAPI(title="泵声检测 · 工单 03-2", version=VERSION,description=FORMULA,docs_url="/interactive",redoc_url=None)
+
+FORMULA = Path("docs/API.md").read_text("utf8")
+app = FastAPI(
+    title="泵声检测 · 工单 03-2",
+    version=VERSION,
+    description=FORMULA,
+    docs_url="/interactive",
+    redoc_url=None,
+)
 app.include_router(review_router)
-@app.get('/docs',include_in_schema=False)
+
+
+@app.get("/docs", include_in_schema=False)
 def offline_docs():
-    return FileResponse('web/manual.html')
-@app.get('/api/guide')
+    return FileResponse("web/manual.html")
+
+
+@app.get("/api/guide")
 def guide():
-    return dict(api=FORMULA,design=Path('docs/D05与阈值.md').read_text('utf8'))
+    return dict(
+        api=FORMULA,
+        example=Path("outputs/example.json").read_text("utf8"),
+        engineering=Path("docs/工程记录.md").read_text("utf8"),
+        design=Path("docs/D05与阈值.md").read_text("utf8"),
+    )
+
+
+@app.get("/api/log")
+def download_log():
+    return FileResponse("outputs/test.txt", filename="test.txt")
+
 
 det = Fusion()
 lock = threading.Lock()
@@ -68,9 +90,9 @@ def inspect(b, uid, dataset, snr=None):
     with lock:
         parts = list(chunks(x))
         z = specs(np.stack(parts)).cpu().numpy()
-        plain=det.a(z)
+        plain = det.a(z)
         secondary = det.b(z)
-        scores=combine(plain,secondary)
+        scores = combine(plain, secondary)
         for i, (score, second, floor) in enumerate(
             zip(scores, secondary, floor_ratio(z))
         ):
@@ -91,8 +113,9 @@ def inspect(b, uid, dataset, snr=None):
                     start=i * 10,
                     end=end,
                     score=float(score),
-                    plain=float(plain[i]),secondary=float(second),
-                    confidence_bin=bin_key(score,det.t),
+                    plain=float(plain[i]),
+                    secondary=float(second),
+                    confidence_bin=bin_key(score, det.t),
                     **d
                 )
             )
@@ -104,8 +127,16 @@ def inspect(b, uid, dataset, snr=None):
     reasons = sorted(
         set(reason for seg in segments for reason in seg["review_reasons"])
     )
+    if len(segments) > 1:
+        reasons.append("multi_segment")
     if reasons:
-        pred.update(status="review", confidence=None, review_reasons=reasons)
+        pred.update(
+            low_confidence=True,
+            manual_review=True,
+            status="review",
+            confidence=None,
+            review_reasons=reasons,
+        )
     if len(segments) > 1:
         pred.update(confidence=None)
     return dict(
@@ -149,7 +180,12 @@ def report():
 @app.get("/api/export/{name}")
 def export(name: str):
     if name not in [
-        "badcases","thresholds","domain_plan","confidence_bins","validation","attribution",
+        "badcases",
+        "thresholds",
+        "domain_plan",
+        "confidence_bins",
+        "validation",
+        "attribution",
         "predictions",
         "split",
         "baselines",

@@ -74,7 +74,10 @@ def evaluate():
         review = np.array([d["status"] == "review" for d in decisions])
         blind = np.array(
             [
-                det.decision(s, f, 10, *q)["status"] == "review"
+                bool(
+                    set(det.decision(s, f, 10, *q)["review_reasons"])
+                    & {"noise", "short", "clipped", "silent"}
+                )
                 for s, f, q in zip(p, floors, qa)
             ]
         )
@@ -117,6 +120,8 @@ def evaluate():
                     pred=flag,
                     error=err,
                     status=d["status"],
+                    low_confidence=int(d["low_confidence"]),
+                    manual_review=int(d["manual_review"]),
                     reason="|".join(d["review_reasons"]),
                     confidence=d["confidence"],
                     support=d["confidence_support"],

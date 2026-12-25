@@ -11,3 +11,12 @@
 |补充跨域证据|测试六个分组，已知 D05 转人工|test_six_domains、test_external_upload 及评估报告|
 
 两次 P0 代码自审分别检查了噪声门控是否依赖已知 SNR，以及同一份 D05 原文件通过上传是否绕开复核。更改和测试见 Git 历史。未进行独立人工听诊或外部 PR 评审。
+
+## 服务 3.1 补充记录
+
+|提示摘要|工具与实现|可复核结果|
+|---|---|---|
+|核对阈值来源，保留全部候选|Codex、PyTorch 与 NumPy 重放 id_04|802 个候选，threshold_audit 通过|
+|将自动归因与人工证据分离|Codex、SQLite 追加记录，批次隔离|ledger 与 unheard 在临时库通过，生产台账未填充|
+|逐条核对目录和文件名语义|Codex、Python 测试核对三个 section|mapping 验证 1200 条 D05 录音|
+|明确低可信拒识并给出公式|Codex、FastAPI 实测示例|formula、rejection、A06 通过|

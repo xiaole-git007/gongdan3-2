@@ -89,7 +89,16 @@ class Fusion:
         confidence = (
             (m["correct"] + 1) / (m["n"] + 2) if not reasons and m["n"] >= 20 else None
         )
+        if not reasons:
+            if confidence is None:
+                reasons.append("insufficient_support")
+            elif confidence < 0.5:
+                reasons.append("low_confidence")
+        if reasons:
+            confidence = None
         return dict(
+            low_confidence=bool(reasons),
+            manual_review=bool(reasons),
             status="review" if reasons else raw,
             raw_status=raw,
             anomaly_score=float(s),

@@ -542,3 +542,161 @@ button:disabled {
     padding: 5px;
   }
 }
+#progress {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 20px 0 14px;
+}
+#progress div {
+  padding: 13px;
+  background: #f6f6fc;
+  border-radius: 12px;
+  color: #666e87;
+  font-size: 13px;
+}
+#progress b {
+  display: block;
+  font-size: 24px;
+  color: #252c47;
+  margin-bottom: 4px;
+}
+#progress div:last-child b {
+  color: #c75b22;
+}
+#errors small {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+}
+#errors td,
+#errors th {
+  text-align: left;
+}
+.links,
+.pager {
+  margin-top: 17px;
+}
+.links {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.links a {
+  margin: 0;
+  font-size: 13px;
+  float: none;
+}
+.scroll {
+  overflow: auto;
+}
+.scroll td:last-child {
+  white-space: normal;
+  text-align: left;
+  min-width: 230px;
+}
+dialog {
+  width: min(560px, 95vw);
+  max-height: 90vh;
+  border: none;
+  border-radius: 18px;
+  padding: 24px;
+  color: #191f36;
+  box-shadow: 0 12px 70px #11183844;
+}
+dialog::backdrop {
+  background: #19233c77;
+  backdrop-filter: blur(3px);
+}
+dialog label {
+  background: none;
+  color: #303954;
+  cursor: default;
+  padding: 0;
+  margin: 12px 0;
+  display: grid;
+  gap: 6px;
+  justify-content: stretch;
+  font-size: 14px;
+}
+dialog label:hover {
+  background: none;
+}
+dialog label.confirm {
+  display: flex;
+  justify-content: flex-start;
+}
+dialog input:not([type="checkbox"]),
+dialog select,
+dialog textarea {
+  width: 100%;
+  border: 1px solid #dce0ec;
+  background: white;
+  color: #202945;
+  border-radius: 8px;
+  padding: 10px;
+  font: inherit;
+  font-weight: 400;
+}
+dialog textarea {
+  min-height: 76px;
+  resize: vertical;
+}
+dialog audio {
+  width: 100%;
+  margin-top: 14px;
+}
+dialog .submit {
+  background: #5445e8;
+  color: white;
+  border-radius: 9px;
+  padding: 12px;
+  width: 100%;
+}
+#oldNotes {
+  overflow-wrap: anywhere;
+}
+#oldNotes p {
+  border-left: 3px solid #6453df;
+  padding: 6px 12px;
+  background: #f6f6fc;
+}
+#msg {
+  color: #b53d28;
+}
+#urgent {
+  padding: 7px;
+  border-radius: 8px;
+  color: #5445e8;
+}
+#urgent.active {
+  background: #5546cc;
+  color: white;
+}
+@media (max-width: 650px) {
+  #progress div {
+    padding: 9px;
+    font-size: 11px;
+  }
+  #progress b {
+    font-size: 21px;
+  }
+  #progress {
+    gap: 5px;
+  }
+  .audit a {
+    font-size: 12px;
+  }
+  #stats #errors td,
+  #stats #errors th {
+    font-size: 12px;
+    padding: 9px 4px;
+  }
+  #errors .replay {
+    padding: 0;
+    font-size: 11px;
+  }
+  dialog {
+    padding: 16px;
+  }
+}

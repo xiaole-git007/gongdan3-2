@@ -1,5 +1,8 @@
-import unittest, io, csv, time, sys
+import unittest, io, csv, time, sys, json
 from pathlib import Path
+
+
+criteria = json.loads(Path("configs/criteria.json").read_text("utf8"))
 
 
 class Log(unittest.TextTestResult):
@@ -12,6 +15,8 @@ class Log(unittest.TextTestResult):
         records.append(
             dict(
                 case=name,
+                criterion=criteria[name],
+                source=test.id(),
                 status=(
                     "FAIL"
                     if test in [t for t, _ in self.errors + self.failures]
@@ -31,7 +36,7 @@ if __name__ == "__main__":
     )
     Path("outputs/test.txt").write_text(s.getvalue(), encoding="utf8")
     print(s.getvalue())
-    with open("outputs/cases.csv", "w", newline="") as f:
+    with open("outputs/cases.csv", "w", newline="", encoding="utf-8-sig") as f:
         w = csv.DictWriter(f, records[0])
         w.writeheader()
         w.writerows(records)

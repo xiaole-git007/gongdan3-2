@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>泵声质检 · 接口与验收说明</title>
+  <link rel="stylesheet" href="/style.css" /><style>
+    main {
+      max-width: 940px;
+      margin: auto;
+      width: 94%;
+      padding-bottom: 40px;
+    }
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font:
+        15px/1.85 "Segoe UI",
+        "Microsoft YaHei",
+        sans-serif;
+    }
+    article {
+      margin-top: 18px;
+    }
+    a {
+      float: none;
+      margin: 0;
+    }
+    #manual {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin: 22px 0;
+    }
+    #example {
+      background: #19233c;
+      color: #e7eeff;
+      border-radius: 12px;
+      padding: 16px;
+      font:
+        13px/1.6 Consolas,
+        monospace;
+      white-space: pre-wrap;
+    }
+    h2 {
+      color: #4948bd;
+    }
+  </style>
+  <main>
+    <div id="manual">
+      <a href="/">← 返回检测台</a><a href="#api">API 公式</a
+      ><a href="#example">JSON 示例</a><a href="#design">D05 与阈值</a
+      ><a href="#engineering">工程记录</a
+      ><a href="/interactive">Swagger UI ↗</a>
+    </div>
+    <article>
+      <h2>API 与拒识规则</h2>
+      <pre id="api"></pre>
+      <h2>原音实测响应 · 省略绘图矩阵</h2>
+      <pre id="example"></pre>
+    </article>
+    <article>
+      <h2>实验口径</h2>
+      <pre id="design"></pre>
+      <div class="links">
+        <a href="/api/export/thresholds">候选阈值 ↓</a
+        ><a href="/api/export/domain_plan">D05 划分 ↓</a
+        ><a href="/api/export/confidence_bins">置信度分箱 ↓</a>
+      </div>
+    </article>
+    <article>
+      <h2>工程与 AI 证据</h2>
+      <pre id="engineering"></pre>
+      <a href="/git.html">查看 Git 分支与提交 ↗</a>
+    </article>
+  </main>
+  <script>
+    fetch("/api/guide")
+      .then((r) => r.json())
+      .then((d) => {
+        for (const k of ["api", "design", "engineering", "example"])
+          document.getElementById(k).textContent = d[k];
+        document.getElementById(location.hash.slice(1))?.scrollIntoView();
+      });
+  </script>
+</html>

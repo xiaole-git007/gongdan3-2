@@ -25,8 +25,16 @@ test_six_domains (test_audio.Checks) ... ok
 test_split (test_audio.Checks) ... ok
 test_unknown (test_audio.Checks) ... ok
 test_unmarked_noise (test_audio.Checks) ... ok
+test_audit_files (test_review.Evidence) ... ok
+test_formula (test_review.Evidence) ... ok
+test_guide (test_review.Evidence) ... ok
+test_ledger (test_review.Evidence) ... ok
+test_mapping (test_review.Evidence) ... ok
+test_rejection (test_review.Evidence) ... ok
+test_threshold_audit (test_review.Evidence) ... ok
+test_unheard (test_review.Evidence) ... ok
 
 ----------------------------------------------------------------------
-Ran 27 tests in 7.622s
+Ran 35 tests in 8.077s
 
 OK

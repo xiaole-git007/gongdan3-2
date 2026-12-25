@@ -15,6 +15,7 @@ $py = "D:/jieshiqi/envs/yolo/python.exe"
 & $py -m src.evaluate
 & $py -m src.analysis
 & $py -m src.verify
+& $py -m src.evidence
 & $py -m src.checks
 & $py launch.py
 ~~~
@@ -23,11 +24,18 @@ $py = "D:/jieshiqi/envs/yolo/python.exe"
 
 ## 接口与判定
 
-POST /api/detect 使用 multipart 字段 file，WAV 上限 32 MB、120 秒，采样率 4–192 kHz，取第一通道。可选 snr 为 20、10、0、-5，按原始浮点 PCM 内容生成确定性高斯噪声。GET /api/detect/D04_03101?snr=0 返回合成示例，synthetic_snr_db 标明人工处理。GET /api/listen/D04_03101?snr=0 提供试听 WAV。GET /api/report 返回汇总。GET /api/errors?kind=FP&scenario=test 返回误报。GET /api/checks 返回测试用例。/docs 可交互调试。空文件 422 EMPTY_AUDIO，解码错误 422 INVALID_WAV_OR_LENGTH，超限 413，未知编号 404。上传录音不持久保存。
+POST /api/detect 使用 multipart 字段 file，WAV 上限 32 MB、120 秒，采样率 4–192 kHz，取第一通道。可选 snr 为 20、10、0、-5，按原始浮点 PCM 内容生成确定性高斯噪声。GET /api/detect/D04_03101?snr=0 返回合成示例，synthetic_snr_db 标明人工处理。GET /api/listen/D04_03101?snr=0 提供试听 WAV。GET /api/report 返回汇总。GET /api/errors?kind=FP&scenario=test 返回误报。GET /api/checks 返回测试用例。/docs 提供离线说明，/interactive 可交互调试。空文件 422 EMPTY_AUDIO，解码错误 422 INVALID_WAV_OR_LENGTH，超限 413，未知编号 404。上传录音不持久保存。
 
 model_version 为 audio_v3.0。sample_id 为样本编号，dataset_id 为 D04、D05 或 UPLOAD。segments 给出时间、分数与复核原因。display_segment 为最高分段。features 包含采样率、时长和图形。inference_time_ms 包含特征处理与模型推理，不含网络耗时。
 - prediction.anomaly_score 为最高段的 0.75 × 普通 CNN sigmoid + 0.25 × 标准化 CNN sigmoid。分数达到阈值时 raw_status 为 abnormal。
 - confidence 按 D04 验证集的原始判定及宽度 0.2 的分数箱统计，取 (正确数+1)/(样本数+2)。confidence_support 为样本数。少于 20 条、需要复核或整条为多段时返回 null。它是描述性统计，验证集也用于选阈值，不能解释为单条正确概率。
-- 最终使用 status。review 优先于 normal 和 abnormal。任一片段触发静音、过短、削波、强噪声、已知 D05 或融合正常而旧增强报警时均需复核。没有标注的陌生设备无法仅凭文件名可靠识别工况。请勿将系统用于自动放行。
+- 最终使用 status。review 优先于 normal 和 abnormal。任一片段触发静音、过短、削波、强噪声、低可靠性、支持不足、多段汇总、已知 D05 或融合正常而旧增强报警时均需复核。没有标注的陌生设备无法仅凭文件名可靠识别工况。请勿将系统用于自动放行。
 
 tests/golden/cases.json 保留原 16 个录音编号，按新版冻结分数、原始判定和最终处置，分数容差 0.001。WAV 留在本地 tests/golden，不入 Git。运行回归仍依赖原数据集。src.verify 独立从 CSV 重算 18 组指标。详见 docs/评估报告.md。
+
+
+## 服务 3.1 复核流程
+
+进入“复核与验收”，点击编号复听，填写复核人、归因、结论与依据，勾选复听确认后保存。每次修订追加到 local/reviews.sqlite3，时间按 UTC 保存，前端按本地时区显示。批次由 attribution.csv 的 SHA-256 标识，不同批次隔离。数据库不随 Git 发布。迁移前请备份 local 目录，当前批次可下载完整复核记录。仅本机自填，未验证签名。重新生成评估后请重启服务。
+
+工程证据索引见 docs/工程记录.md。A06 检查两档强噪声均拒识，不以预测为正常或异常判通过。A10 在同环境重复两次，整个 prediction 绝对容差为零，不比较推理耗时。详细用例标准和运行日志分别为 outputs/cases.csv 与 outputs/test.txt。

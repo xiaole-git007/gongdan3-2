@@ -112,6 +112,7 @@ async function page(n) {
   $("stats").hidden = !n;
   $("upload").style.display = n ? "none" : "flex";
   audio.pause();
+  $("reviewAudio")?.pause();
   $("title").textContent = [
     "水泵音频异常检测",
     "模型评估",
@@ -151,9 +152,15 @@ async function page(n) {
         "标准化 CNN · 旧版": c.standard,
         "去均值 CNN": c.delta,
       }) +
-      "<p>按验证集召回率至少 60% 再最大化 F1 选择阈值。留出设备的实际召回为 " +
+      "<p>仅在 id_04 验证集上按召回率 ≥ 60% 再最大化 F1，选出阈值 " +
+      f.threshold.toFixed(6) +
+      "（验证召回 " +
+      pct(report.calibration.validation.recall) +
+      "）。冻结后在 id_06 测试，实际召回为 " +
       pct(f.recall) +
       "，未达到验证集上的水平。</p>" +
+      link("thresholds", "阈值候选") +
+      link("validation", "验证集分数") +
       link("baselines", "基线明细") +
       link("predictions", "逐条预测") +
       "</article><article><h2>ROC 曲线 · 横轴误报率 / 纵轴召回率</h2>" +
@@ -192,7 +199,7 @@ async function page(n) {
         ),
         noiseTitle,
       ) +
-      '<p class="note">除原音外均为人工高斯加噪。强噪声下几乎全部报警，召回率高也无法证明有效识别。</p>' +
+      '<p class="note">这里的人工高斯加噪仅用于鲁棒性测试，不计入 D04 原音主指标。强噪声下几乎全部报警，召回率高也无法证明有效识别。</p>' +
       table(Object.fromEntries(z.map((v, i) => [noiseTitle[i], v]))) +
       "</article><article><h2>质量拦截与人工复核</h2>" +
       grid(
@@ -213,7 +220,7 @@ async function page(n) {
           pct(r.accepted / r.n),
         ]),
       ) +
-      '<p>盲测仅检查信号，不读取 SNR。总复核还包括已知强噪声和两模型分歧。覆盖率为零表示全部转人工，不能视为检测通过。</p></article><article><h2>D05 · 跨工况未通过</h2><p class="note">目标域误报 ' +
+      '<p>盲测仅检查信号，不读取 SNR。总复核包括质量异常、低置信和模型分歧。0 dB、−5 dB 自动覆盖率均为 0%，全部拒识转人工，不能计作检测通过。</p></article><article><h2>D05 · 跨工况未通过</h2><p class="note">目标域误报 ' +
       t.fp +
       " / " +
       (t.fp + t.tn) +
@@ -221,98 +228,9 @@ async function page(n) {
       fixed(t.auc) +
       "。已知 D05 样本全部转人工，以下为拦截前预测。</p>" +
       table(report.domain) +
-      "<p>00–02 为工况编号，source 为源域，target 为目标域。汇总行包含上方分组。</p></article>";
+      "<p>00–02 为工况编号，source 为源域，target 为目标域。汇总行包含上方分组。未实施 D05 域适配。<a href='/docs#design' target='_blank'>工况映射、实验设计与下降原因 ↗</a></p></article>";
   } else {
-    const a = await fetchJSON("/api/checks");
-    s.innerHTML =
-      "<article>" +
-      link("badcases", "错误明细") +
-      '<h2>误报与漏报</h2><p>以真实标注核对原始分类。选择编号可回放对应录音，并查看系统最终处置。</p><div class="filters"><select id="scene" aria-label="测试条件">' +
-      Object.keys(report.noise)
-        .map(
-          (k, i) =>
-            '<option value="' +
-            k +
-            '">' +
-            (i ? "人工 " : "") +
-            noiseTitle[i] +
-            "</option>",
-        )
-        .join("") +
-      Object.keys(report.domain)
-        .filter((k) => k.includes("/"))
-        .map((k) => '<option value="' + k + '">D05 ' + k + "</option>")
-        .join("") +
-      '</select><select id="kind" aria-label="错误类型"><option value="FN">漏报</option><option value="FP">误报</option></select><small id="count"></small></div><div id="errors"></div><div class="flex"><button id="prev">上一页</button><button id="next">下一页</button></div></article><article>' +
-      link("cases", "用例结果") +
-      "<h2>自动化测试 · " +
-      a.filter((r) => r.status === "PASS").length +
-      " / " +
-      a.length +
-      " 通过</h2><p>测试通过表示程序符合测试预期，跨域性能仍未通过。</p>" +
-      grid(
-        ["检查项", "结果", "耗时 ms"],
-        a.map((r) => [r.case, r.status, r.ms]),
-      ) +
-      "</article>";
-    let index = 0;
-    async function refresh() {
-      let key = $("scene").value,
-        domain = key.includes("/"),
-        q =
-          "?scenario=" +
-          (domain ? "external" : key) +
-          "&group=" +
-          (domain ? key : "") +
-          "&kind=" +
-          $("kind").value +
-          "&page=" +
-          index;
-      let d = await fetchJSON("/api/errors" + q);
-      if (!$("errors")) return;
-      $("count").textContent = d.total + " 条 · 第 " + (index + 1) + " 页";
-      $("errors").innerHTML = grid(
-        ["点击复听", "标注", "原始预测", "分数", "距阈值", "主频带 Hz", "处置"],
-        d.items.map((r, i) => [
-          '<button class="replay" data-i="' +
-            i +
-            '">' +
-            r.sample +
-            " ▶</button>",
-          +r.label ? "异常" : "正常",
-          +r.pred ? "异常" : "正常",
-          fixed(+r.score),
-          fixed(+r.margin),
-          r.peak_mel_hz,
-          r.status === "review" ? "转复核" : "保留判定",
-        ]),
-      );
-      document.querySelectorAll(".replay").forEach(
-        (b) =>
-          (b.onclick = async () => {
-            let r = d.items[b.dataset.i];
-            labels[r.sample] = +r.label;
-            await page(0);
-            await run(r.sample, null, domain ? "" : key.slice(4));
-            window.scrollTo(0, 0);
-          }),
-      );
-      $("prev").disabled = !index;
-      $("next").disabled = (index + 1) * 8 >= d.total;
-    }
-    $("prev").onclick = () => {
-      index--;
-      refresh();
-    };
-    $("next").onclick = () => {
-      index++;
-      refresh();
-    };
-    $("scene").onchange = $("kind").onchange = () => {
-      index = 0;
-      refresh();
-    };
-    await refresh();
+    await reviewPage(s);
   }
 }
 nav.forEach((b, i) => (b.onclick = () => page(i)));

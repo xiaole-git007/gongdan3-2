@@ -108,6 +108,9 @@ const reasons = {
   silent: "静音",
   short: "有效时长不足",
   clipped: "削波失真",
+  low_confidence: "验证分箱可靠性低于 50%",
+  insufficient_support: "验证参照少于 20 条",
+  multi_segment: "多段录音需逐段核查",
   disagreement: "两模型判定不一致",
 };
 let lastId = "",

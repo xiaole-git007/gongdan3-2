@@ -53,6 +53,7 @@ class Checks(unittest.TestCase):
                 v = client.get(f"/api/detect/{uid}?snr={snr}").json()["prediction"]
                 self.assertEqual(v["status"], "review")
                 self.assertIsNone(v["confidence"])
+                self.assertTrue(v["low_confidence"] and v["manual_review"])
                 self.assertIn("noise", v["review_reasons"])
 
     def test_A07_domain(self):
@@ -61,10 +62,14 @@ class Checks(unittest.TestCase):
         self.assertEqual(len(a["domain"]), 8)
 
     def test_A08_empty(self):
-        self.assertEqual(upload(b"").json()["detail"], "EMPTY_AUDIO")
+        res = upload(b"")
+        self.assertEqual((res.status_code, res.json()["detail"]), (422, "EMPTY_AUDIO"))
 
     def test_A09_corrupt(self):
-        self.assertEqual(upload(b"junk").status_code, 422)
+        res = upload(b"junk")
+        self.assertEqual(
+            (res.status_code, res.json()["detail"]), (422, "INVALID_WAV_OR_LENGTH")
+        )
 
     def test_A10_repeat(self):
         self.assertEqual(

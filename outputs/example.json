@@ -1,0 +1,51 @@
+{
+  "sample_id": "D04_03101",
+  "dataset_id": "D04",
+  "task_type": "audio_anomaly_detection",
+  "model_version": "audio_v3.0",
+  "service_version": "3.1",
+  "prediction": {
+    "plain": 0.9999003410339355,
+    "secondary": 0.9968331456184387,
+    "confidence_bin": "1_4",
+    "low_confidence": false,
+    "manual_review": false,
+    "status": "abnormal",
+    "raw_status": "abnormal",
+    "anomaly_score": 0.9991335272789001,
+    "threshold": 0.3971659541130066,
+    "confidence": 0.65,
+    "confidence_support": 38,
+    "review_reasons": [],
+    "noise_floor": 0.08006356605611285
+  },
+  "features": {
+    "sample_rate": 16000,
+    "source_rate": 16000,
+    "duration_seconds": 10.0,
+    "peak_hz": 468.75
+  },
+  "segments": [
+    {
+      "start": 0,
+      "end": 10.0,
+      "score": 0.9991335272789001,
+      "plain": 0.9999003410339355,
+      "secondary": 0.9968331456184387,
+      "confidence_bin": "1_4",
+      "low_confidence": false,
+      "manual_review": false,
+      "status": "abnormal",
+      "raw_status": "abnormal",
+      "anomaly_score": 0.9991335272789001,
+      "threshold": 0.3971659541130066,
+      "confidence": 0.65,
+      "confidence_support": 38,
+      "review_reasons": [],
+      "noise_floor": 0.08006356605611285
+    }
+  ],
+  "display_segment": 0,
+  "synthetic_snr_db": null,
+  "inference_time_ms": 310.19
+}
