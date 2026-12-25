@@ -102,10 +102,13 @@ $("wave").onclick = (e) => {
       data.display_segment * 10 + (10 * e.offsetX) / e.target.clientWidth,
     );
 };
+const reasons={domain:'跨工况未通过验证',noise:'强噪声，需重新采集',silent:'静音',short:'有效时长不足',clipped:'削波失真',disagreement:'两模型判定不一致'}
+let lastId='',labels={}
+$('snr').onchange=()=>{if(lastId)run(lastId,null,$('snr').value)}
 function draw() {
   const p = data.prediction,
     f = data.features,
-    bad = p.status === "abnormal",
+    bad = p.raw_status === "abnormal",review=p.status==="review",
     s = data.segments[data.display_segment];
   $("format").textContent =
     "16 kHz　·　单声道　·　" + f.duration_seconds.toFixed(2) + " s";
@@ -131,22 +134,23 @@ function draw() {
     (bad ? "#fff1ed" : "#e9f9f3") +
     ";--p:" +
     pct(p.anomaly_score);
+  if(review)el.style.cssText+=";--ink:#a96100;--tint:#fff4dc";
   el.innerHTML =
     '<div class="flex"><h2>检测结果</h2><span class="pill">' +
-    (bad ? "●　运行异常" : "●　运行正常") +
+    (review?"●　待复核":bad?"●　检出异常":"●　未检出异常") +
     '</span></div><div class="ring"><div><b>' +
     fixed(p.anomaly_score) +
     '</b><small>异常分数</small></div></div><small class="center">判定阈值　' +
     fixed(p.threshold) +
     '</small><div class="detail">' +
     [
-      ["模型置信度 ⓘ", pct(p.confidence)],
+      ["原始判定",bad?"异常":"正常"],["置信度 ⓘ",p.confidence==null?"不适用":pct(p.confidence)],
       ["推理耗时", data.inference_time_ms + " ms"],
       ["检测片段", data.segments.length + " 段"],
     ]
       .map(
         ([k, v]) =>
-          '<div class="flex" title="置信度表示分数到阈值的相对距离，不代表正确率">' +
+          '<div class="flex" title="根据 D04 验证集同判定同分箱估算，不代表单条录音的正确概率">' +
           k +
           "<b>" +
           v +
@@ -154,24 +158,20 @@ function draw() {
       )
       .join("") +
     '</div><div class="note">' +
-    (p.confidence < 0.2
-      ? "接近阈值，请人工复核。"
-      : bad
-        ? "分数超过判定阈值，建议复听该片段并检查设备。"
-        : "分数低于判定阈值，未检出异常。强噪声下仍需复核。") +
-    "</div>";
+    (review?p.review_reasons.map(k=>reasons[k]).join(" · ")+"。请人工复听，禁止自动放行。":p.confidence==null?"缺少适用的置信度统计，请人工复核。":p.confidence<.5?"该分箱历史正确率偏低，建议人工复核。":bad?"分数达到阈值，请复听并检查设备。":"分数低于阈值，仍可能漏检弱异常。")+
+    "</div><details><summary>分数与置信度如何计算</summary><p>异常分数取各段最高值，每段为 75% 基础 CNN 与 25% 标准化 CNN 的加权输出。置信度取验证集同判定同分箱的平滑正确率，当前箱 "+p.confidence_support+" 条。复核、多段或少于 20 条时不显示。</p></details>";
   if (data.segments.length > 1)
     el.innerHTML +=
       "<details><summary>查看各段分数</summary>" +
       data.segments
-        .map((r) => r.start + "–" + r.end.toFixed(2) + " s　" + fixed(r.score))
+        .map((r) => r.start + "–" + r.end.toFixed(2) + " s　" + fixed(r.score)+(r.status==="review"?" · 待复核":""))
         .join("<br>") +
       "</details>";
   wave();
   spec();
   audio.ontimeupdate();
 }
-async function run(id, file) {
+async function run(id, file, level="") {
   const current = ++seq;
   audio.pause();
   $("alert").textContent = "正在检测…";
@@ -179,13 +179,13 @@ async function run(id, file) {
     let form = new FormData();
     if (file) form.append("file", file);
     const d = await fetchJSON(
-      "/api/detect" + (file ? "" : "/" + id),
+      "/api/detect" + (file ? "" : "/" + id)+(level?"?snr="+level:""),
       file ? { method: "POST", body: form } : undefined,
     );
     if (current !== seq) return;
-    data = d;
+    data=d;lastId=id;$("snr").disabled=!!file;$("snr").value=level;$("truth").textContent=labels[id]!=null?"标注 · "+(labels[id]?"异常":"正常"):"用户上传";
     if (blob) URL.revokeObjectURL(blob);
-    audio.src = file ? (blob = URL.createObjectURL(file)) : "/api/audio/" + id;
+    audio.src = file ? (blob = URL.createObjectURL(file)) : level?"/api/listen/"+id+"?snr="+level:"/api/audio/"+id;
     document
       .querySelectorAll("#samples button")
       .forEach((b) => b.classList.toggle("sel", b.dataset.uid === id));
@@ -205,7 +205,7 @@ async function init() {
   $("state").textContent = "模型在线";
   a.forEach((r, i) => {
     let b = document.createElement("button");
-    b.dataset.uid = r.id;
+    labels[r.id]=r.y;b.dataset.uid = r.id;
     b.innerHTML =
       '<svg viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="' +
       (r.y ? "#ffefeb" : "#e0f7ef") +

@@ -5,18 +5,25 @@ test_A04_resample (test_audio.Checks) ... ok
 test_A05_noise (test_audio.Checks) ... ok
 test_A06_strong (test_audio.Checks) ... ok
 test_A07_domain (test_audio.Checks) ... ok
-test_A08_empty (test_audio.Checks) ... WARNING:root:WAV rejected ValueError
-ok
-test_A09_corrupt (test_audio.Checks) ... WARNING:root:WAV rejected ValueError
-ok
+test_A08_empty (test_audio.Checks) ... ok
+test_A09_corrupt (test_audio.Checks) ... ok
 test_A10_repeat (test_audio.Checks) ... ok
+test_badcases (test_audio.Checks) ... ok
+test_confidence (test_audio.Checks) ... ok
+test_disagreement (test_audio.Checks) ... ok
+test_evidence (test_audio.Checks) ... ok
 test_golden (test_audio.Checks) ... ok
 test_mel (test_audio.Checks) ... ok
 test_metrics (test_audio.Checks) ... ok
+test_multi (test_audio.Checks) ... ok
+test_noise_batch_online (test_audio.Checks) ... ok
+test_silence_short (test_audio.Checks) ... ok
+test_six_domains (test_audio.Checks) ... ok
 test_split (test_audio.Checks) ... ok
 test_unknown (test_audio.Checks) ... ok
+test_unmarked_noise (test_audio.Checks) ... ok
 
 ----------------------------------------------------------------------
-Ran 15 tests in 3.730s
+Ran 24 tests in 8.016s
 
 OK

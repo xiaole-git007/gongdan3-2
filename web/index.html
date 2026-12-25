@@ -20,7 +20,7 @@
       >
       <nav>
         <button class="on">音频检测</button><button>模型评估</button
-        ><button>噪声与跨工况</button>
+        ><button>噪声与跨工况</button><button>复核与验收</button>
       </nav>
       <small id="state">正在连接</small>
     </div>
@@ -29,7 +29,7 @@
     <div class="flex heading">
       <div>
         <h1 id="title">水泵音频异常检测</h1>
-        <div id="sub">工单 03-2　 /　Log-Mel + CNN　 /　audio_v2.0</div>
+        <div id="sub">工单 03-2　 /　Log-Mel + CNN　 /　audio_v3.0</div>
       </div>
       <label id="upload"
         ><svg
@@ -55,7 +55,7 @@
             <button id="play" aria-label="播放原音">▶</button
             ><b id="filename">读取音频中…</b><small id="clock"></small>
           </div>
-          <canvas id="wave"></canvas>
+          <div class="scenario"><span>试听条件</span><select aria-label="试听条件" id="snr"><option value="">原始录音</option><option value="20">人工高斯噪声 20 dB</option><option value="10">人工高斯噪声 10 dB</option><option value="0">人工高斯噪声 0 dB</option><option value="-5">人工高斯噪声 -5 dB</option></select><small id="truth"></small></div><canvas id="wave"></canvas>
           <div class="axis" id="axis"></div>
           <div class="flex charthead">
             <h3>时频特征</h3>
