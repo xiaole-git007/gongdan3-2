@@ -1,6 +1,6 @@
 # 工单 03-2 · 水泵音频异常检测与跨工况泛化
 
-在本机双击「启动检测.cmd」，浏览器会打开 http://127.0.0.1:8326/ 。运行时请保留服务进程。点击样本复听，切换 Mel、STFT 和 MFCC，点击波形定位。另两页显示 ROC、阈值扫描、噪声与分域性能。内置样本为有意选取的示例，整体性能看测试集。仅限本地演示和人工辅助复核。
+在本机双击「启动检测.cmd」，浏览器会打开 http://127.0.0.1:8326/ 。运行时请保留服务进程。点击样本复听，切换 Mel、STFT 和 MFCC，点击波形定位。评估页与噪声页展示 ROC、阈值、质量拦截和分域表现。复核与验收页支持按错误编号试听。内置样本为有意选取的示例，整体性能看测试集。仅限本地演示和人工辅助复核。
 
 ## 数据与复现
 
@@ -14,16 +14,20 @@ $py = "D:/jieshiqi/envs/yolo/python.exe"
 & $py -m src.train
 & $py -m src.evaluate
 & $py -m src.analysis
-& $py -m unittest discover -s tests -v
+& $py -m src.verify
+& $py -m src.checks
 & $py launch.py
 ~~~
 
-训练顺序固定为 AE、plain、delta、standard，seed 42，cuDNN deterministic，跨平台浮点和随机算子可能有偏差。训练日志见 outputs/training.txt。模型和阈值在 models/*.pt，当前名称在 selected.txt。Golden 清单固定在 tests/golden/cases.json，按 sample 字段指向工单 02 的 WAV，包含 16 条四类样本。回归容差为分数绝对差 0.001，标签不可变。错误预测也纳入回归，回归通过不等同于分类正确。验收测试输出见 outputs/test.txt。
+训练顺序固定为 AE、plain、delta、standard，再运行融合规则拟合。seed 42。P0 版复用已有权重，单独运行 python -m src.policy 即可重新选择验证集阈值和拟合分箱，无需重新训练卷积层。模型及阈值在 models 目录，跨硬件浮点运算可能有差异。训练日志 outputs/training.txt 对应原始四个网络，融合参数见 models/fusion.json。
 
-## API
+## 接口与判定
 
-POST /api/detect 使用 multipart 字段 file，WAV 上限 32 MB，时长大于 0 且至多 120 秒，采样率 4–192 kHz，取第一通道。可选 snr 为 20、10、0 或 -5，用于人工高斯加噪，响应 synthetic_snr_db 非空时必须标记为合成。批量评估按全组随机序列生成噪声，单独调用的噪声实现可能与批量中某条不同。GET /api/detect/D04_03101 返回示例。GET /api/report 返回评估。GET /api/export/badcases 返回错误明细。/docs 有交互式接口说明。空文件 422 EMPTY_AUDIO，损坏或时长不符 422 INVALID_WAV_OR_LENGTH，超限 413，未知编号 404。上传录音不落盘。
+POST /api/detect 使用 multipart 字段 file，WAV 上限 32 MB、120 秒，采样率 4–192 kHz，取第一通道。可选 snr 为 20、10、0、-5，按原始浮点 PCM 内容生成确定性高斯噪声。GET /api/detect/D04_03101?snr=0 返回合成示例，synthetic_snr_db 标明人工处理。GET /api/listen/D04_03101?snr=0 提供试听 WAV。GET /api/report 返回汇总。GET /api/errors?kind=FP&scenario=test 返回误报。GET /api/checks 返回测试用例。/docs 可交互调试。空文件 422 EMPTY_AUDIO，解码错误 422 INVALID_WAV_OR_LENGTH，超限 413，未知编号 404。上传录音不持久保存。
 
-sample_id 为录音编号，dataset_id 为 D04、D05 或 UPLOAD，task_type 为 audio_anomaly_detection，model_version 为 audio_v2.0。segments 含起止秒、分数与判别，display_segment 指向最高分片段，features 含时长、采样率、主频、波形和特征矩阵。inference_time_ms 包含解码与特征处理，不计网络传输。prediction.anomaly_score 是各段 sigmoid 分数最大值 p，p ≥ t 判为 abnormal。prediction.confidence 为相对阈值距离，异常侧 (p−t)/(1−t)，正常侧 (t−p)/t。它只描述决策间隔，不能解释成预测正确的概率。
+model_version 为 audio_v3.0。sample_id 为样本编号，dataset_id 为 D04、D05 或 UPLOAD。segments 给出时间、分数与复核原因。display_segment 为最高分段。features 包含采样率、时长和图形。inference_time_ms 包含特征处理与模型推理，不含网络耗时。
+- prediction.anomaly_score 为最高段的 0.75 × 普通 CNN sigmoid + 0.25 × 标准化 CNN sigmoid。分数达到阈值时 raw_status 为 abnormal。
+- confidence 按 D04 验证集的原始判定及宽度 0.2 的分数箱统计，取 (正确数+1)/(样本数+2)。confidence_support 为样本数。少于 20 条、需要复核或整条为多段时返回 null。它是描述性统计，验证集也用于选阈值，不能解释为单条正确概率。
+- 最终使用 status。review 优先于 normal 和 abnormal。任一片段触发静音、过短、削波、强噪声、已知 D05 或融合正常而旧增强报警时均需复核。没有标注的陌生设备无法仅凭文件名可靠识别工况。请勿将系统用于自动放行。
 
-详细结论与错误分析见 docs/评估报告.md，AI 工作记录和两次本地代码审查见 docs。
+tests/golden/cases.json 保留原 16 个录音编号，按新版冻结分数、原始判定和最终处置，分数容差 0.001。WAV 留在本地 tests/golden，不入 Git。运行回归仍依赖原数据集。src.verify 独立从 CSV 重算 18 组指标。详见 docs/评估报告.md。
