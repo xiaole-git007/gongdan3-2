@@ -17,6 +17,6 @@ test_split (test_audio.Checks) ... ok
 test_unknown (test_audio.Checks) ... ok
 
 ----------------------------------------------------------------------
-Ran 15 tests in 3.728s
+Ran 15 tests in 3.730s
 
 OK
