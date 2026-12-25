@@ -413,3 +413,57 @@ summary {
     width: 94%;
   }
 }
+@media (max-width: 850px) {
+  #result {
+    grid-row: 1;
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 6px 16px;
+    align-items: center;
+  }
+  #result > .flex,
+  #result > .note,
+  #result > details {
+    grid-column: 1/-1;
+  }
+  .ring {
+    height: 107px;
+    width: 107px;
+    margin: 4px auto 0;
+  }
+  .ring div {
+    height: 91px;
+    width: 91px;
+  }
+  .ring b {
+    font-size: 25px;
+  }
+  #result .detail {
+    grid-area: 2/2/4/3;
+    border: 0;
+    margin: 0;
+  }
+  #result .detail div {
+    font-size: 13px;
+    padding: 7px 0;
+  }
+  #result > .center {
+    font-size: 11px;
+  }
+  #result .note {
+    font-size: 12px;
+    padding: 7px 10px;
+  }
+  #wave {
+    height: 78px;
+  }
+  #spec {
+    height: 115px;
+  }
+  .charthead {
+    margin: 12px 0 8px;
+  }
+  .player {
+    margin: 10px 0;
+  }
+}
