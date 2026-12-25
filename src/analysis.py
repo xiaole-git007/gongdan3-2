@@ -7,7 +7,7 @@ def run():
     def pcm(r):return wavfile.read(path(r['id']))[1].astype('f')/32768
     d=Detector()
     a=np.stack([pcm(r) for r in ab])
-    b=np.stack([pcm(r) for r in normal[:len(a)]])
+    b=np.stack([pcm(r) for r in np.random.default_rng(42).choice(normal,len(a),replace=False)])
     findings={}
     for dur in [0,1,3,5,10]:
         z=b.copy()
@@ -26,3 +26,4 @@ def run():
     print(out)
     Path('outputs/weak.json').write_text(json.dumps(out,indent=2))
 if __name__=='__main__':run()
+
