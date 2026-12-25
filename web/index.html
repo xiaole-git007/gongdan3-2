@@ -1,17 +1,93 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>泵声 · 音频质检台</title><link rel="stylesheet" href="/style.css">
-<header><div class="wrap flex"><strong><svg width="35" height="35" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#5445e8"/><path stroke="white" stroke-width="2.6" stroke-linecap="round" d="M8 17v3m5-8v13m5-18v22m5-17v11m5-7v4"/></svg>泵声质检</strong><nav><button class="on">音频检测</button><button>模型评估</button><button>噪声与跨工况</button></nav><small id="state">正在连接</small></div></header>
-<main class="wrap">
-<div class="flex heading"><div><h1 id="title">水泵音频异常检测</h1><div id="sub">工单 03-2　 /　Log-Mel + CNN　 /　audio_v2.0</div></div>
-<label id="upload"><svg viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6"/></svg>上传 WAV 检测<input hidden id="file" type="file" accept=".wav"></label></div>
-<div id="alert"></div><section id="desk">
-<div class="grid"><article><div class="flex"><h2>声音信号</h2><small id="format"></small></div>
-<div class="player"><button id="play" aria-label="播放原音">▶</button><b id="filename">读取音频中…</b><small id="clock"></small></div>
-<canvas id="wave"></canvas><div class="axis" id="axis"></div>
-<div class="flex charthead"><h3>时频特征</h3><div id="tabs"><button class="active">Mel 频谱</button><button>STFT</button><button>MFCC</button></div></div>
-<div class="spectrum"><canvas id="spec"></canvas><div id="scale"></div></div>
-<div class="flex foot"><span id="offset"></span><span>低 <i></i> 高</span></div></article>
-<article id="result"></article></div>
-<article class="library"><div class="flex"><h2>测试样本</h2><small>D04　/　留出设备 id_06</small></div><div id="samples"></div></article>
-</section><section id="stats" hidden></section><footer>本地推理　·　仅供辅助复核 <a href="/docs" target="_blank">API 文档 ↗</a></footer></main>
-<audio id="audio"></audio><script src="/app.js"></script></html>
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>泵声 · 音频质检台</title
+  ><link rel="stylesheet" href="/style.css" />
+  <header>
+    <div class="wrap flex">
+      <strong
+        ><svg width="35" height="35" viewBox="0 0 36 36">
+          <rect width="36" height="36" rx="11" fill="#5445e8" />
+          <path
+            stroke="white"
+            stroke-width="2.6"
+            stroke-linecap="round"
+            d="M8 17v3m5-8v13m5-18v22m5-17v11m5-7v4"
+          /></svg
+        >泵声质检</strong
+      >
+      <nav>
+        <button class="on">音频检测</button><button>模型评估</button
+        ><button>噪声与跨工况</button>
+      </nav>
+      <small id="state">正在连接</small>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="flex heading">
+      <div>
+        <h1 id="title">水泵音频异常检测</h1>
+        <div id="sub">工单 03-2　 /　Log-Mel + CNN　 /　audio_v2.0</div>
+      </div>
+      <label id="upload"
+        ><svg
+          viewBox="0 0 24 24"
+          width="18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path d="M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6" /></svg
+        >上传 WAV 检测<input hidden id="file" type="file" accept=".wav"
+      /></label>
+    </div>
+    <div id="alert"></div>
+    <section id="desk">
+      <div class="grid">
+        <article>
+          <div class="flex">
+            <h2>声音信号</h2>
+            <small id="format"></small>
+          </div>
+          <div class="player">
+            <button id="play" aria-label="播放原音">▶</button
+            ><b id="filename">读取音频中…</b><small id="clock"></small>
+          </div>
+          <canvas id="wave"></canvas>
+          <div class="axis" id="axis"></div>
+          <div class="flex charthead">
+            <h3>时频特征</h3>
+            <div id="tabs">
+              <button class="active">Mel 频谱</button><button>STFT</button
+              ><button>MFCC</button>
+            </div>
+          </div>
+          <div class="spectrum">
+            <canvas id="spec"></canvas>
+            <div id="scale"></div>
+          </div>
+          <div class="flex foot">
+            <span id="offset"></span><span>低 <i></i> 高</span>
+          </div>
+        </article>
+        <article id="result"></article>
+      </div>
+      <article class="library">
+        <div class="flex">
+          <h2>测试样本</h2>
+          <small>D04　/　留出设备 id_06</small>
+        </div>
+        <div id="samples"></div>
+      </article>
+    </section>
+    <section id="stats" hidden></section>
+    <footer>
+      本地推理　·　仅供辅助复核 <a href="/docs" target="_blank">API 文档 ↗</a>
+    </footer>
+  </main>
+  <audio id="audio"></audio>
+  <script src="/app.js"></script>
+</html>
 <script src="/report.js"></script>

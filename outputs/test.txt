@@ -1,0 +1,22 @@
+test_A01_normal (test_audio.Checks) ... ok
+test_A02_abnormal (test_audio.Checks) ... ok
+test_A03_duration (test_audio.Checks) ... ok
+test_A04_resample (test_audio.Checks) ... ok
+test_A05_noise (test_audio.Checks) ... ok
+test_A06_strong (test_audio.Checks) ... ok
+test_A07_domain (test_audio.Checks) ... ok
+test_A08_empty (test_audio.Checks) ... WARNING:root:WAV rejected ValueError
+ok
+test_A09_corrupt (test_audio.Checks) ... WARNING:root:WAV rejected ValueError
+ok
+test_A10_repeat (test_audio.Checks) ... ok
+test_golden (test_audio.Checks) ... ok
+test_mel (test_audio.Checks) ... ok
+test_metrics (test_audio.Checks) ... ok
+test_split (test_audio.Checks) ... ok
+test_unknown (test_audio.Checks) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 3.728s
+
+OK

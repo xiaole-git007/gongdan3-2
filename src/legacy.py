@@ -1,5 +1,7 @@
 from .data import *
 from torch import nn
+
+
 def network():
     return nn.Sequential(
         nn.Conv2d(1, 12, 3, 2, 1),
@@ -18,6 +20,3 @@ def network():
 
 def score(net, x):
     return (net(x) - x).square().mean((1, 2, 3))
-
-
-

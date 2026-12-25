@@ -26,6 +26,3 @@ def parse(b):
         raise ValueError("WAV format")
     samples = pcm.reshape(160000, -1)
     return samples[:, 0].copy(), samples.shape[1]
-
-
-
