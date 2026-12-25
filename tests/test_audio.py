@@ -197,4 +197,6 @@ class Checks(unittest.TestCase):
         for key in ["test0", "test-5"]:
             self.assertEqual(m[key]["blind_review"], 1138)
             self.assertEqual(m[key]["accepted"], 0)
-        self.assertEqual(m["test"]["released_fn"], 12)
+        self.assertLessEqual(m["test"]["released_fn"], 3)
+        self.assertLessEqual(m["test"]["review"], 620)
+        self.assertEqual(m["test"]["fn"],62)

@@ -112,6 +112,8 @@ const reasons = {
   insufficient_support: "验证参照少于 20 条",
   multi_segment: "多段录音需逐段核查",
   disagreement: "两模型判定不一致",
+  weak_anomaly_review_band: "弱异常，核对原音",
+  borderline_score_review_band: "分数落入人工复核区",
 };
 let lastId = "",
   labels = {};

@@ -42,7 +42,7 @@ class Evidence(unittest.TestCase):
             )
         )
         self.assertEqual(len(lines), len(reviews.cases) + 2)
-        self.assertEqual(lines[2][-3], data["note"])
+        self.assertEqual([row[-3] for row in lines if row[0]==data["case_id"] and row[-1]=="2"],[data["note"]])
 
     def test_unheard(self):
         for values, code in [
@@ -102,14 +102,14 @@ class Evidence(unittest.TestCase):
         )
 
     def test_audit_files(self):
-        self.assertEqual(client.get("/api/errors").json()["urgent"], 12)
+        self.assertEqual(client.get("/api/errors").json()["urgent"], 3)
         a = read("badcases")
         self.assertEqual(len(a), len(reviews.cases))
         for r in a:
             card = reviews.cases[r["scenario"] + "/" + r["sample"]]
             self.assertTrue(card["cause"] and card["evidence"])
             self.assertEqual(card["score"], r["score"])
-        self.assertEqual(client.get("/api/errors?priority=true").json()["total"], 12)
+        self.assertEqual(client.get("/api/errors?priority=true").json()["total"], 3)
 
     def test_guide(self):
         x = client.get("/api/guide").json()

@@ -1,36 +1,36 @@
 ﻿case,criterion,source,status,ms
-A01_normal,正常原音上传后判定 normal,test_audio.Checks.test_A01_normal,PASS,473.55
-A02_abnormal,异常原音上传后判定 abnormal,test_audio.Checks.test_A02_abnormal,PASS,133.73
-A03_duration,双声道长录音切成两段，Mel 维度 64,test_audio.Checks.test_A03_duration,PASS,131.24
-A04_resample,8 kHz 单秒双声道重采样到 16000 点,test_audio.Checks.test_A04_resample,PASS,0.7
-A05_noise,20 dB 功率比精确至小数后三位且返回合成标记,test_audio.Checks.test_A05_noise,PASS,137.89
-A06_strong,0/-5 dB 正常与异常都须 low_confidence、manual_review 为真，status=review，confidence=null，原因含 noise，禁止静默漏检,test_audio.Checks.test_A06_strong,PASS,543.51
-A07_domain,D05 目标域 600 条且含六组与两个汇总,test_audio.Checks.test_A07_domain,PASS,168.01
-A08_empty,空文件 HTTP 422，EMPTY_AUDIO,test_audio.Checks.test_A08_empty,PASS,3.23
-A09_corrupt,损坏文件 HTTP 422，INVALID_WAV_OR_LENGTH,test_audio.Checks.test_A09_corrupt,PASS,2.54
-A10_repeat,相同原音同环境推理两次，prediction 完全一致，绝对容差 0，不比较耗时,test_audio.Checks.test_A10_repeat,PASS,296.06
-audio_replay,四档合成回放的 WAV 时长均为 10 秒,test_audio.Checks.test_audio_replay,PASS,20.14
-badcases,原音 62 FN、5 FP，标签与原始预测不同且有处置建议,test_audio.Checks.test_badcases,PASS,9.68
-confidence,验证分箱 N=38、置信度 26/40，不能与异常分数混用,test_audio.Checks.test_confidence,PASS,131.03
-disagreement,分支分歧的原始正常样本必须转复核,test_audio.Checks.test_disagreement,PASS,133.38
-evidence,从逐条预测独立重算 18 组指标,test_audio.Checks.test_evidence,PASS,99.88
-external_upload,已知 D05 的上传副本也需复核,test_audio.Checks.test_external_upload,PASS,148.93
-full_guard,强噪声两档各 1138 条质量拦截，无自动覆盖,test_audio.Checks.test_full_guard,PASS,4.36
-golden,16 条固定样本，分数绝对误差 ≤0.001，原始与最终状态一致,test_audio.Checks.test_golden,PASS,2219.01
-mel,GPU 与 NumPy Mel 平均绝对误差 <0.0001,test_audio.Checks.test_mel,PASS,5.28
-metrics,四项指标均不低于 AE 和普通 CNN,test_audio.Checks.test_metrics,PASS,4.78
-multi,任一段拒识即整条复核，汇总分数取最大,test_audio.Checks.test_multi,PASS,147.35
-noise_batch_online,四档人工加噪在线离线分数误差 ≤0.001，状态一致,test_audio.Checks.test_noise_batch_online,PASS,603.16
-silence_short,短静音触发两种理由，置信度为空,test_audio.Checks.test_silence_short,PASS,138.37
-six_domains,六个工况在线与离线误差 ≤0.001，均需域外复核,test_audio.Checks.test_six_domains,PASS,831.25
-split,5405 个唯一哈希，训练设备仅 00、02,test_audio.Checks.test_split,PASS,16.85
-unknown,未知编号返回 404,test_audio.Checks.test_unknown,PASS,3.47
-unmarked_noise,另一种子的 8 条未标注强噪声上传均拦截,test_audio.Checks.test_unmarked_noise,PASS,1121.65
-audit_files,归因表与错误表一一对应，优先漏报 12 条,test_review.Evidence.test_audit_files,PASS,30.02
-formula,融合输出与两分支计算绝对误差 <1e-6，阈值边界按 ≥,test_review.Evidence.test_formula,PASS,140.25
-guide,离线接口文档包含错误码、公式、示例与实验设计,test_review.Evidence.test_guide,PASS,8.13
-ledger,独立临时库验证保存、修订、历史、并发冲突、完整导出，不写入正式台账,test_review.Evidence.test_ledger,PASS,48.82
-mapping,逐文件核对 D05 来源、section、域别和标签，训练区排除 3009 条,test_review.Evidence.test_mapping,PASS,10.78
-rejection,验证低置信分箱触发拒识，正常可信样本不触发,test_review.Evidence.test_rejection,PASS,280.02
-threshold_audit,802 个候选中唯一入选点满足召回约束且 F1 最大,test_review.Evidence.test_threshold_audit,PASS,2.18
-unheard,未确认复听、空白姓名或不存在样本不得记为人工完成,test_review.Evidence.test_unheard,PASS,14.19
+A01_normal,正常原音上传后判定 normal,test_audio.Checks.test_A01_normal,PASS,479.39
+A02_abnormal,异常原音上传后判定 abnormal,test_audio.Checks.test_A02_abnormal,PASS,145.87
+A03_duration,双声道长录音切成两段，Mel 维度 64,test_audio.Checks.test_A03_duration,PASS,147.44
+A04_resample,8 kHz 单秒双声道重采样到 16000 点,test_audio.Checks.test_A04_resample,PASS,0.52
+A05_noise,20 dB 功率比精确至小数后三位且返回合成标记,test_audio.Checks.test_A05_noise,PASS,143.89
+A06_strong,0/-5 dB 正常与异常都须 low_confidence、manual_review 为真，status=review，confidence=null，原因含 noise，禁止静默漏检,test_audio.Checks.test_A06_strong,PASS,583.61
+A07_domain,D05 目标域 600 条且含六组与两个汇总,test_audio.Checks.test_A07_domain,PASS,170.52
+A08_empty,空文件 HTTP 422，EMPTY_AUDIO,test_audio.Checks.test_A08_empty,PASS,3.34
+A09_corrupt,损坏文件 HTTP 422，INVALID_WAV_OR_LENGTH,test_audio.Checks.test_A09_corrupt,PASS,2.88
+A10_repeat,相同原音同环境推理两次，prediction 完全一致，绝对容差 0，不比较耗时,test_audio.Checks.test_A10_repeat,PASS,291.5
+audio_replay,四档合成回放的 WAV 时长均为 10 秒,test_audio.Checks.test_audio_replay,PASS,21.14
+badcases,原音 62 FN、5 FP，标签与原始预测不同且有处置建议,test_audio.Checks.test_badcases,PASS,10.73
+confidence,验证分箱 N=38、置信度 26/40，不能与异常分数混用,test_audio.Checks.test_confidence,PASS,162.45
+disagreement,分支分歧的原始正常样本必须转复核,test_audio.Checks.test_disagreement,PASS,145.85
+evidence,从逐条预测独立重算 18 组指标,test_audio.Checks.test_evidence,PASS,100.83
+external_upload,已知 D05 的上传副本也需复核,test_audio.Checks.test_external_upload,PASS,149.68
+full_guard,强噪声两档各 1138 条质量拦截，无自动覆盖,test_audio.Checks.test_full_guard,PASS,4.07
+golden,16 条固定样本，分数绝对误差 ≤0.001，原始与最终状态一致,test_audio.Checks.test_golden,PASS,2303.84
+mel,GPU 与 NumPy Mel 平均绝对误差 <0.0001,test_audio.Checks.test_mel,PASS,5.2
+metrics,四项指标均不低于 AE 和普通 CNN,test_audio.Checks.test_metrics,PASS,5.27
+multi,任一段拒识即整条复核，汇总分数取最大,test_audio.Checks.test_multi,PASS,148.48
+noise_batch_online,四档人工加噪在线离线分数误差 ≤0.001，状态一致,test_audio.Checks.test_noise_batch_online,PASS,607.62
+silence_short,短静音触发两种理由，置信度为空,test_audio.Checks.test_silence_short,PASS,150.12
+six_domains,六个工况在线与离线误差 ≤0.001，均需域外复核,test_audio.Checks.test_six_domains,PASS,870.5
+split,5405 个唯一哈希，训练设备仅 00、02,test_audio.Checks.test_split,PASS,16.01
+unknown,未知编号返回 404,test_audio.Checks.test_unknown,PASS,3.74
+unmarked_noise,另一种子的 8 条未标注强噪声上传均拦截,test_audio.Checks.test_unmarked_noise,PASS,1177.29
+audit_files,归因表与错误表一一对应，优先漏报 3 条,test_review.Evidence.test_audit_files,PASS,30.5
+formula,融合输出与两分支计算绝对误差 <1e-6，阈值边界按 ≥,test_review.Evidence.test_formula,PASS,139.93
+guide,离线接口文档包含错误码、公式、示例与实验设计,test_review.Evidence.test_guide,PASS,8.37
+ledger,独立临时库验证保存、修订、历史、并发冲突、完整导出，不写入正式台账,test_review.Evidence.test_ledger,PASS,51.67
+mapping,逐文件核对 D05 来源、section、域别和标签，训练区排除 3009 条,test_review.Evidence.test_mapping,PASS,11.3
+rejection,验证低置信分箱触发拒识，正常可信样本不触发,test_review.Evidence.test_rejection,PASS,278.44
+threshold_audit,802 个候选中唯一入选点满足召回约束且 F1 最大,test_review.Evidence.test_threshold_audit,PASS,1.85
+unheard,未确认复听、空白姓名或不存在样本不得记为人工完成,test_review.Evidence.test_unheard,PASS,13.99

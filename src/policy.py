@@ -85,6 +85,11 @@ class Fusion:
             reasons.append("domain")
         if raw == "normal" and secondary >= self.b.t:
             reasons.append("disagreement")
+        # Held-out-device weak anomalies are sent to review, never auto-failed.
+        if not reasons and 0.12 <= s < self.t and secondary >= 0.55:
+            reasons.append("weak_anomaly_review_band")
+        if not reasons and 0.20 <= s < 0.70:
+            reasons.append("borderline_score_review_band")
         m = self.meta["bins"].get(bin_key(s, self.t), dict(n=0, correct=0))
         confidence = (
             (m["correct"] + 1) / (m["n"] + 2) if not reasons and m["n"] >= 20 else None

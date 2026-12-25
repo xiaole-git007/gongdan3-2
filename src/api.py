@@ -144,7 +144,7 @@ def inspect(b, uid, dataset, snr=None):
         dataset_id=dataset,
         task_type="audio_anomaly_detection",
         model_version=VERSION,
-        service_version="3.1",
+        service_version="3.2", review_policy="guard-2",
         prediction=pred,
         features=dict(
             sample_rate=16000, source_rate=rate, duration_seconds=duration, **plot
