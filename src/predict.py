@@ -23,4 +23,3 @@ class Detector:
 
     def batch(self, x):
         return np.concatenate([self(x[i : i + 64]) for i in range(0, len(x), 64)])
-

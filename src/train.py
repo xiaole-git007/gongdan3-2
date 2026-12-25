@@ -85,7 +85,9 @@ def train():
                     "models/" + mode + ".pt",
                 )
     from .policy import fit
+
     fit()
+
 
 if __name__ == "__main__":
     train()

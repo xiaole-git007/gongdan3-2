@@ -104,6 +104,9 @@ def specs(x):
     )
     return (w @ s[:, :, :496] + 1e-8).log()
 
-def scenario_noise(x,level):
-    seed=int.from_bytes(hashlib.sha256(x.astype('<f4').tobytes()).digest()[:4],'little')
-    return noise(x,level,seed)
+
+def scenario_noise(x, level):
+    seed = int.from_bytes(
+        hashlib.sha256(x.astype("<f4").tobytes()).digest()[:4], "little"
+    )
+    return noise(x, level, seed)

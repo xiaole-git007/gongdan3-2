@@ -55,7 +55,17 @@
             <button id="play" aria-label="播放原音">▶</button
             ><b id="filename">读取音频中…</b><small id="clock"></small>
           </div>
-          <div class="scenario"><span>试听条件</span><select aria-label="试听条件" id="snr"><option value="">原始录音</option><option value="20">人工高斯噪声 20 dB</option><option value="10">人工高斯噪声 10 dB</option><option value="0">人工高斯噪声 0 dB</option><option value="-5">人工高斯噪声 -5 dB</option></select><small id="truth"></small></div><canvas id="wave"></canvas>
+          <div class="scenario">
+            <span>试听条件</span
+            ><select aria-label="试听条件" id="snr">
+              <option value="">原始录音</option>
+              <option value="20">人工高斯噪声 20 dB</option>
+              <option value="10">人工高斯噪声 10 dB</option>
+              <option value="0">人工高斯噪声 0 dB</option>
+              <option value="-5">人工高斯噪声 -5 dB</option></select
+            ><small id="truth"></small>
+          </div>
+          <canvas id="wave"></canvas>
           <div class="axis" id="axis"></div>
           <div class="flex charthead">
             <h3>时频特征</h3>

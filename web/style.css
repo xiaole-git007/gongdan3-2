@@ -467,3 +467,78 @@ summary {
     margin: 10px 0;
   }
 }
+.scenario,
+.filters {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 10px 0;
+  color: #626980;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+select {
+  border: 1px solid #dddff3;
+  border-radius: 8px;
+  padding: 6px 10px;
+  background: #f6f6ff;
+  color: #5042c5;
+}
+.replay {
+  color: #5344da;
+  font-weight: bold;
+}
+button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+#stats article > p {
+  max-width: 100%;
+  white-space: normal;
+}
+#errors {
+  overflow: auto;
+}
+#stats td,
+#stats th {
+  padding: 10px 8px;
+}
+@media (max-width: 850px) {
+  #stats table {
+    font-size: 12px;
+  }
+  nav {
+    gap: 3px;
+  }
+  nav button {
+    font-size: 13px;
+    padding-left: 1px;
+    padding-right: 1px;
+  }
+  #stats article {
+    padding: 14px;
+  }
+  #stats table th:first-child,
+  #stats table td:first-child {
+    position: sticky;
+    left: 0;
+    background: #f9f9ff;
+  }
+  .scenario small {
+    margin-left: auto;
+  }
+}
+@media (max-width: 400px) {
+  nav button {
+    font-size: 12px;
+  }
+  #state {
+    padding: 5px;
+  }
+  .scenario {
+    gap: 4px;
+  }
+  select {
+    padding: 5px;
+  }
+}

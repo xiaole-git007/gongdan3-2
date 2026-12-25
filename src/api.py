@@ -16,7 +16,7 @@ index = {r["id"]: r for r in rows() if r["split"] in ("test", "external")}
 @app.get("/api/samples")
 def samples():
     ids = ["D04_03101", "D04_04028"]
-    with open("outputs/predictions.csv",encoding="utf8") as f:
+    with open("outputs/predictions.csv", encoding="utf8") as f:
         a = list(csv.DictReader(f))
     for err in ["FP", "FN"]:
         ids.append(
@@ -52,19 +52,45 @@ def inspect(b, uid, dataset, snr=None):
     segments = []
     with lock:
         parts = list(chunks(x))
-        z=specs(np.stack(parts)).cpu().numpy()
-        scores=det(z); secondary=det.b(z)
-        for i,(score,second,floor) in enumerate(zip(scores,secondary,floor_ratio(z))):
-            u=x[i*160000:(i+1)*160000]
-            end=min(duration,10*(i+1))
-            d=det.decision(score,floor,end-i*10,np.sqrt(np.mean(u*u)),np.mean(abs(u)>=.999),snr,second, dataset=='D05')
-            segments.append(dict(start=i*10,end=end,score=float(score),secondary=float(second),**d))
-        k=int(scores.argmax())
-        plot=visual(parts[k])
-    pred={key:v for key,v in segments[k].items() if key not in ['start','end','score']}
-    reasons=sorted(set(reason for seg in segments for reason in seg['review_reasons']))
-    if reasons:pred.update(status='review',confidence=None,review_reasons=reasons)
-    if len(segments)>1: pred.update(confidence=None)
+        z = specs(np.stack(parts)).cpu().numpy()
+        scores = det(z)
+        secondary = det.b(z)
+        for i, (score, second, floor) in enumerate(
+            zip(scores, secondary, floor_ratio(z))
+        ):
+            u = x[i * 160000 : (i + 1) * 160000]
+            end = min(duration, 10 * (i + 1))
+            d = det.decision(
+                score,
+                floor,
+                end - i * 10,
+                np.sqrt(np.mean(u * u)),
+                np.mean(abs(u) >= 0.999),
+                snr,
+                second,
+                dataset == "D05",
+            )
+            segments.append(
+                dict(
+                    start=i * 10,
+                    end=end,
+                    score=float(score),
+                    secondary=float(second),
+                    **d
+                )
+            )
+        k = int(scores.argmax())
+        plot = visual(parts[k])
+    pred = {
+        key: v for key, v in segments[k].items() if key not in ["start", "end", "score"]
+    }
+    reasons = sorted(
+        set(reason for seg in segments for reason in seg["review_reasons"])
+    )
+    if reasons:
+        pred.update(status="review", confidence=None, review_reasons=reasons)
+    if len(segments) > 1:
+        pred.update(confidence=None)
     return dict(
         sample_id=uid,
         dataset_id=dataset,
@@ -104,30 +130,49 @@ def report():
 
 @app.get("/api/export/{name}")
 def export(name: str):
-    if name not in ["badcases","predictions","split","baselines","cases","verification"]:
+    if name not in [
+        "badcases",
+        "predictions",
+        "split",
+        "baselines",
+        "cases",
+        "verification",
+    ]:
         raise HTTPException(404)
     return FileResponse("outputs/" + name + ".csv", filename=name + ".csv")
 
 
 @app.get("/api/errors")
-def errors(scenario:str="test",kind:str="FN",group:str="",page:int=0):
-    with open("outputs/badcases.csv",encoding="utf8") as f:
-        a=[r for r in csv.DictReader(f) if r["scenario"]==scenario and r["error"]==kind and (not group or group==r["group"])]
-    i=max(0,page)*8
-    return dict(total=len(a),items=a[i:i+8])
+def errors(scenario: str = "test", kind: str = "FN", group: str = "", page: int = 0):
+    with open("outputs/badcases.csv", encoding="utf8") as f:
+        a = [
+            r
+            for r in csv.DictReader(f)
+            if r["scenario"] == scenario
+            and r["error"] == kind
+            and (not group or group == r["group"])
+        ]
+    i = max(0, page) * 8
+    return dict(total=len(a), items=a[i : i + 8])
+
 
 @app.get("/api/checks")
 def checks():
-    with open("outputs/cases.csv",encoding="utf-8-sig") as f:return list(csv.DictReader(f))
+    with open("outputs/cases.csv", encoding="utf-8-sig") as f:
+        return list(csv.DictReader(f))
+
 
 @app.get("/api/listen/{uid}")
-def listen(uid:str,snr:int):
-    if snr not in cfg["snr"]:raise HTTPException(422)
-    x,_,_=read(checked(uid).read_bytes())
-    x=scenario_noise(x,snr)
-    buf=io.BytesIO()
-    wavfile.write(buf,16000,(x/max(1,abs(x).max())*32767).astype('int16'))
+def listen(uid: str, snr: int):
+    if snr not in cfg["snr"]:
+        raise HTTPException(422)
+    x, _, _ = read(checked(uid).read_bytes())
+    x = scenario_noise(x, snr)
+    buf = io.BytesIO()
+    wavfile.write(buf, 16000, (x / max(1, abs(x).max()) * 32767).astype("int16"))
     from fastapi.responses import Response
-    return Response(buf.getvalue(),media_type='audio/wav')
+
+    return Response(buf.getvalue(), media_type="audio/wav")
+
 
 app.mount("/", StaticFiles(directory="web", html=True), name="web")

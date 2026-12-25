@@ -9,7 +9,8 @@ def build(only_eval=False):
         w.writerows(a)
     Path("cache").mkdir(exist_ok=True)
     for split in ["train", "valid", "test", "external"]:
-        if only_eval and split in ("train","valid"): continue
+        if only_eval and split in ("train", "valid"):
+            continue
         rs = [r for r in a if r["split"] == split]
         x = []
         for r in rs:
@@ -25,8 +26,19 @@ def build(only_eval=False):
             cfg["snr"] if split == "test" else [15, 5] if split == "train" else []
         ):
             key = split if level == None else split + str(level)
-            z = x if level == None else (np.stack([scenario_noise(u,level) for u in x]) if split=="test" else noise(x,level))
-            np.save("cache/q"+key,np.stack([np.sqrt(np.mean(z*z,1)),np.mean(abs(z)>=.999,1)],1))
+            z = (
+                x
+                if level == None
+                else (
+                    np.stack([scenario_noise(u, level) for u in x])
+                    if split == "test"
+                    else noise(x, level)
+                )
+            )
+            np.save(
+                "cache/q" + key,
+                np.stack([np.sqrt(np.mean(z * z, 1)), np.mean(abs(z) >= 0.999, 1)], 1),
+            )
             h = np.concatenate(
                 [specs(z[i : i + 32]).cpu().numpy() for i in range(0, len(z), 32)]
             )
@@ -36,4 +48,3 @@ def build(only_eval=False):
 
 if __name__ == "__main__":
     build()
-
