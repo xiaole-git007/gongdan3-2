@@ -1,4 +1,13 @@
-e1c3999 (HEAD -> main, feature/03-2-cross-domain) test: 格式化后复跑全套回归用例
+bb56e16 (HEAD -> main, fix/p0-evidence) docs: 归档 P0 回放及规则复核记录
+f7ab13a docs(p0): 替换旧版指标，补齐阈值、失效边界及证据索引
+c5a3f61 test(api): 识别已知跨域上传并验证合成回放和强噪声全量拦截
+702bd0e feat(web): 从证据表动态渲染四页验收台与错误回放
+4d79040 test(p0): 增补24项回归与18组独立指标复算，联动原音加噪复听
+0c1f411 fix(p0): 按带宽校正噪声估计，拦截异常工况并返回可追溯复核理由
+e967831 feat(eval): 按录音复现加噪并区分原始混淆矩阵、盲测拦截与实际放行
+1c61c42 feat(p0): 冻结双 CNN 融合规则与验证集阈值选择、质量拦截和分箱可靠性
+bd6c424 (tag: backup-v2-bd6c424) docs: 归档开发提交与分支证据
+e1c3999 (feature/03-2-cross-domain) test: 格式化后复跑全套回归用例
 e28edaa docs(review): 记录 AI 工作提示、验证证据与人工复核边界
 37d1ecb docs(audio): 交付复现流程、接口约定和实测评估报告
 598c481 fix(web): 优先展示窄屏结果并提示强噪声复核
