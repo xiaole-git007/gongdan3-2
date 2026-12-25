@@ -1,0 +1,22 @@
+e1c3999 (HEAD -> main, feature/03-2-cross-domain) test: 格式化后复跑全套回归用例
+e28edaa docs(review): 记录 AI 工作提示、验证证据与人工复核边界
+37d1ecb docs(audio): 交付复现流程、接口约定和实测评估报告
+598c481 fix(web): 优先展示窄屏结果并提示强噪声复核
+d95a544 style: 统一前后端格式并留存测试日志
+db3dcf1 test(audio): 覆盖 A01 到 A10 与 16 条 Golden 回归
+f3cff8b fix(analysis): 随机抽取正常背景并记录抽样偏差审查
+87f3291 feat(analysis): 量化频带差异与合成短时异常响应
+26f5632 feat(report): 绘制ROC和四级噪声曲线并展示跨域差异
+55f4719 feat(web): 实时推理并联动音频回放、频谱与阈值
+a405876 feat(web): 建立响应式检测台与样本切换布局
+5e83d82 feat(api): 接入 WAV 检测、样本播放、分段定位与实测报告
+3d4c6bb feat(features): 提供原始波形包络与三种时频视图
+f13e258 results(audio): 保存四组模型与六个跨域工况的实测结果
+363be55 feat(eval): 固定权重分域测试并导出逐条误报漏报
+98ff60f (feature/03-2-noise-robust) test(metrics): 增加 ROC、平均精度和混淆矩阵统计
+6719474 feat(inference): 独立加载冻结权重和决策阈值
+77f6c50 (feature/03-2-audio-model) feat(train): 复训工单02自编码器并按验证集选择增强模型
+9f3e7e5 feat(model): 实现分类卷积网络与时频遮挡
+889c7a7 data(audio): 留存设备与跨域文件清单
+dd48b01 (feature/03-2-audio-preprocess) feat(data): 核对音频哈希并构建可重放噪声实验缓存
+99a1f04 feat(audio): 统一声道重采样与切片并固定设备划分
