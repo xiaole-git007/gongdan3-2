@@ -174,3 +174,22 @@ class Checks(unittest.TestCase):
         from src.verify import verify
 
         self.assertEqual(len(verify()), 18)
+
+    def test_external_upload(self):
+        r = next(r for r in rows() if r["split"] == "external")
+        d = upload(path(r["id"]).read_bytes()).json()
+        self.assertEqual(d["dataset_id"], "D05")
+        self.assertEqual(d["prediction"]["status"], "review")
+
+    def test_audio_replay(self):
+        for level in [20, 10, 0, -5]:
+            d = client.get("/api/listen/" + bad + "?snr=" + str(level))
+            self.assertEqual(d.status_code, 200)
+            self.assertEqual(read(d.content)[1], 10)
+
+    def test_full_guard(self):
+        m = client.get("/api/report").json()["noise"]
+        for key in ["test0", "test-5"]:
+            self.assertEqual(m[key]["blind_review"], 1138)
+            self.assertEqual(m[key]["accepted"], 0)
+        self.assertEqual(m["test"]["released_fn"], 12)

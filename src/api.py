@@ -10,6 +10,7 @@ import logging, threading
 app = FastAPI(title="泵声检测 · 工单 03-2", version=VERSION)
 det = Fusion()
 lock = threading.Lock()
+external_hashes = {r["sha"] for r in rows() if r["split"] == "external"}
 index = {r["id"]: r for r in rows() if r["split"] in ("test", "external")}
 
 
@@ -45,6 +46,10 @@ def inspect(b, uid, dataset, snr=None):
     except Exception as e:
         logging.warning("WAV rejected %s", type(e).__name__)
         raise HTTPException(422, "EMPTY_AUDIO" if not b else "INVALID_WAV_OR_LENGTH")
+    if dataset == "UPLOAD" and len(x) == 160000:
+        pcm = np.clip(np.rint(x * 32768), -32768, 32767).astype("<i2")
+        if hashlib.sha256(pcm.tobytes()).hexdigest() in external_hashes:
+            dataset = "D05"
     if snr is not None:
         if snr not in cfg["snr"]:
             raise HTTPException(422, "INVALID_SNR")

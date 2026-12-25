@@ -8,10 +8,13 @@ test_A07_domain (test_audio.Checks) ... ok
 test_A08_empty (test_audio.Checks) ... ok
 test_A09_corrupt (test_audio.Checks) ... ok
 test_A10_repeat (test_audio.Checks) ... ok
+test_audio_replay (test_audio.Checks) ... ok
 test_badcases (test_audio.Checks) ... ok
 test_confidence (test_audio.Checks) ... ok
 test_disagreement (test_audio.Checks) ... ok
 test_evidence (test_audio.Checks) ... ok
+test_external_upload (test_audio.Checks) ... ok
+test_full_guard (test_audio.Checks) ... ok
 test_golden (test_audio.Checks) ... ok
 test_mel (test_audio.Checks) ... ok
 test_metrics (test_audio.Checks) ... ok
@@ -24,6 +27,6 @@ test_unknown (test_audio.Checks) ... ok
 test_unmarked_noise (test_audio.Checks) ... ok
 
 ----------------------------------------------------------------------
-Ran 24 tests in 8.016s
+Ran 27 tests in 7.622s
 
 OK
