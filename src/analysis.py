@@ -1,4 +1,4 @@
-from .predict import *
+from .policy import *
 
 
 def run():
@@ -10,7 +10,7 @@ def run():
     def pcm(r):
         return wavfile.read(path(r["id"]))[1].astype("f") / 32768
 
-    d = Detector()
+    d = Fusion()
     a = np.stack([pcm(r) for r in ab])
     b = np.stack(
         [
@@ -50,3 +50,4 @@ def run():
 
 if __name__ == "__main__":
     run()
+

@@ -6,7 +6,8 @@ VERSION=P['version']
 def floor_ratio(x):
     # Correct for the bandwidth of triangular Mel filters before estimating white floor.
     power=np.exp(np.asarray(x)).mean(-1)/np.exp(np.arange(64)*np.log(1+8000/700)/65)
-    return np.quantile(power,.10,axis=-1)/power.mean(-1)
+    width=np.exp(np.arange(64)*np.log(1+8000/700)/65)
+    return np.quantile(power,.10,axis=-1)/np.average(power,weights=width,axis=-1)
 
 def combine(a,b):
     w=P["plain_weight"]
@@ -41,15 +42,19 @@ class Fusion:
         self.a=Detector('plain');self.b=Detector('standard')
     def __call__(self,x):return combine(self.a(x),self.b(x))
     def batch(self,x):return combine(self.a.batch(x),self.b.batch(x))
-    def decision(self,s,floor,duration=10,rms=1,clipped=0,snr=None):
+    def decision(self,s,floor,duration=10,rms=1,clipped=0,snr=None,secondary=0,external=False):
         raw='abnormal' if s>=self.t else 'normal'
         reasons=[]
         if duration<P['min_seconds']: reasons.append('short')
         if rms<P['min_rms']:reasons.append('silent')
         if clipped>=P['clip_rate']:reasons.append('clipped')
         if floor>=P['noise_floor'] or (snr is not None and snr<=0):reasons.append('noise')
+        if external:reasons.append("domain")
+        if raw=="normal" and secondary>=self.b.t:reasons.append("disagreement")
         m=self.meta['bins'].get(bin_key(s,self.t),dict(n=0,correct=0))
         confidence=(m['correct']+1)/(m['n']+2) if not reasons and m['n']>=20 else None
         return dict(status='review' if reasons else raw,raw_status=raw,anomaly_score=float(s),threshold=self.t,confidence=confidence,confidence_support=m['n'],review_reasons=reasons,noise_floor=float(floor))
 if __name__=='__main__':fit()
+
+
 

@@ -7,7 +7,7 @@ def save(name,data):
 
 def summarize(y,p,t,review,blind):
     r=metrics(y,p,t)
-    return dict(**r,review=int(review.sum()),blind_review=int(blind.sum()),accepted=int((~review).sum()),released_fn=int(((p<t)&(y==1)&~review).sum()),review_abnormal=int((review&(y==1)).sum()))
+    return dict(**r,review=int(review.sum()),blind_review=int(blind.sum()),quality_only=int(blind.sum()),accepted=int((~review).sum()),released_fn=int(((p<t)&(y==1)&~review).sum()),review_abnormal=int((review&(y==1)).sum()))
 
 def evaluate():
     a=list(rows());det=Fusion()
@@ -27,7 +27,8 @@ def evaluate():
         rs=[r for r in a if r['split']==split]
         assert len(rs)==len(z)
         qa=get('q'+key);floors=floor_ratio(z)
-        decisions=[det.decision(s,f,10,*q,snr) for s,f,q in zip(p,floors,qa)]
+        secondary=det.b.batch(z)
+        decisions=[det.decision(s,f,10,*q,snr,b,key=='external') for s,f,q,b in zip(p,floors,qa,secondary)]
         review=np.array([d['status']=='review' for d in decisions])
         blind=np.array([det.decision(s,f,10,*q)['status']=='review' for s,f,q in zip(p,floors,qa)])
         if key=='test':
@@ -45,11 +46,12 @@ def evaluate():
             flag=int(s>=det.t)
             err=('FP' if flag else 'FN') if flag!=r['y'] else ''
             action={'FP':'核对背景声与负载变化','FN':'复听弱异响并核对检修记录'}.get(err,'')
-            if err and review[i]:action='质量拦截，重新采集并复核'
+            if err and review[i]:action='转人工复核，核对原始录音与标签'
             if err and split=='external':action+='；检查域偏移'
-            results.append(dict(sample=r['id'],group=r['condition'],scenario=key,label=r['y'],score=float(s),threshold=det.t,pred=flag,error=err,status=d['status'],reason='|'.join(d['review_reasons']),confidence=d['confidence'],support=d['confidence_support'],floor=d['noise_floor'],clean_score=float(clean[i]) if split=='test' else '',margin=float(s)-det.t,peak_mel_hz=round(band[1+z[i].mean(1).argmax()]),log_mean=float(z[i].mean()),time_std=float(z[i].std(1).mean()),action=action,source=r['source']))
+            results.append(dict(sample=r['id'],group=r['condition'],scenario=key,label=r['y'],score=float(s),secondary=float(secondary[i]),threshold=det.t,pred=flag,error=err,status=d['status'],reason='|'.join(d['review_reasons']),confidence=d['confidence'],support=d['confidence_support'],floor=d['noise_floor'],clean_score=float(clean[i]) if split=='test' else '',margin=float(s)-det.t,peak_mel_hz=round(band[1+z[i].mean(1).argmax()]),log_mean=float(z[i].mean()),time_std=float(z[i].std(1).mean()),action=action,source=r['source']))
     save('predictions',results);save('badcases',[r for r in results if r['error']])
     for group in ['comparison','noise','domain']:
         for k,r in report[group].items():print(k,*[round(r.get(i,-1),4) for i in 'auc ap precision recall f1 tn fp fn tp review blind_review'.split()])
     Path('outputs/report.json').write_text(json.dumps(report,allow_nan=False),'utf8')
 if __name__=='__main__':evaluate()
+

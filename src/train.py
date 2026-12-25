@@ -84,12 +84,8 @@ def train():
                     ),
                     "models/" + mode + ".pt",
                 )
-    mode = max(
-        ["standard", "delta"],
-        key=lambda k: torch.load("models/" + k + ".pt", weights_only=True)["quality"],
-    )
-    Path("models/selected.txt").write_text(mode)
-
+    from .policy import fit
+    fit()
 
 if __name__ == "__main__":
     train()
