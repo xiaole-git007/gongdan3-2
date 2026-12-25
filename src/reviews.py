@@ -141,7 +141,10 @@ def errors(
         completed=len(latest),
         cases=len(cases),
         urgent=sum(
-            r["priority"] == "0" and r["case_id"] not in latest for r in cases.values()
+            r["scenario"] == "test"
+            and r["priority"] == "0"
+            and r["case_id"] not in latest
+            for r in cases.values()
         ),
     )
 

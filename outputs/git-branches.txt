@@ -1,0 +1,7 @@
+  feature/03-2-audio-model      77f6c50 feat(train): 复训工单02自编码器并按验证集选择增强模型
+  feature/03-2-audio-preprocess dd48b01 feat(data): 核对音频哈希并构建可重放噪声实验缓存
+  feature/03-2-cross-domain     e1c3999 test: 格式化后复跑全套回归用例
+  feature/03-2-noise-robust     98ff60f test(metrics): 增加 ROC、平均精度和混淆矩阵统计
+  fix/p0-evidence               bb56e16 docs: 归档 P0 回放及规则复核记录
+  fix/review-trace              ce2015b feat(review): 交付复听表单、低可信拒识、离线文档和35项验收测试
+* main                          ce2015b feat(review): 交付复听表单、低可信拒识、离线文档和35项验收测试

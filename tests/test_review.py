@@ -102,6 +102,7 @@ class Evidence(unittest.TestCase):
         )
 
     def test_audit_files(self):
+        self.assertEqual(client.get("/api/errors").json()["urgent"], 12)
         a = read("badcases")
         self.assertEqual(len(a), len(reviews.cases))
         for r in a:

@@ -1,4 +1,7 @@
-bb56e16 (HEAD -> main, fix/p0-evidence) docs: 归档 P0 回放及规则复核记录
+ce2015b (HEAD -> main, fix/review-trace) feat(review): 交付复听表单、低可信拒识、离线文档和35项验收测试
+156e211 feat(audit): 生成逐条归因与验证集证据，加入本机人工复核台账和公式文档
+c3c4e5c (tag: backup-v3-c3c4e5c) docs: 更新交付版 Git 证据
+bb56e16 (fix/p0-evidence) docs: 归档 P0 回放及规则复核记录
 f7ab13a docs(p0): 替换旧版指标，补齐阈值、失效边界及证据索引
 c5a3f61 test(api): 识别已知跨域上传并验证合成回放和强噪声全量拦截
 702bd0e feat(web): 从证据表动态渲染四页验收台与错误回放
