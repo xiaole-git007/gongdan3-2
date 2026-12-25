@@ -1,0 +1,9 @@
+{
+  "version": "audio_v3.0",
+  "plain_weight": 0.75,
+  "min_validation_recall": 0.6,
+  "noise_floor": 0.35,
+  "min_seconds": 2,
+  "min_rms": 0.00001,
+  "clip_rate": 0.01
+}
